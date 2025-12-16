@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AreaRectangulo.Views.AreaRectanguloView" 
+             xmlns:viewModel="clr-namespace:AreaRectangulo.ViewModels"
+             Title="Calculadora de Rectangulo"> 
+
+
+<ContentPage.BindingContext>
+
+<viewModel:RectanguloViewModel/>
+</ContentPage.BindingContext>
+
+<VerticalStackLayout>
+<Entry Placeholder="Base" Keyboard="Numeric" Text="{Binding BaseRectangulo}" /> 
+<Entry Placeholder="Altura" Keyboard="Numeric" Text="{Binding Altura}" /> 
+
+<Label Text="Area:" FontAttributes="Bold"/>
+<Label Text="{Binding Area}" FontSize="20" TextColor="#FF097A7A"/> 
+
+<Button Text="Calcular" Command="{Binding CalcularCommand}"/>
+<Button Text="Limpiar" Command="{Binding LimpiarCommand}"/>
+
+</VerticalStackLayout>
+</ContentPage>
